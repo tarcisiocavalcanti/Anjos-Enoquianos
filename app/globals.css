@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600;700&family=Share+Tech+Mono&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: #07040e;
+  color: #d8cce8;
+  font-family: 'Cinzel', serif;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #07040e; }
+::-webkit-scrollbar-thumb { background: #3a2a55; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #5a4a80; }
+
+/* ── Keyframes ── */
+@keyframes traceSigil { to { stroke-dashoffset: 0; } }
+
+@keyframes pFloat {
+  0%   { transform: scale(1) translate(0, 0); opacity: 0.9; }
+  100% { transform: scale(0) translate(var(--px), var(--py)); opacity: 0; }
+}
+
+@keyframes bar {
+  from { transform: scaleY(0.4); }
+  to   { transform: scaleY(1.5); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gName {
+  0%, 100% { text-shadow: 0 0 22px var(--gc), 0 0 50px var(--gc2); }
+  50%       { text-shadow: 0 0 8px var(--gc); }
+}
+
+@keyframes pulseRing {
+  0%   { box-shadow: 0 0 0 0 var(--ring-color); }
+  70%  { box-shadow: 0 0 0 10px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ── Utility classes ── */
+.tag {
+  font-size: 11px;
+  color: #7a6a96;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+}
+
+.sep {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #3e3060 30%, #3e3060 70%, transparent);
+  margin: 12px 0;
+}
+
+.btn {
+  padding: 8px 14px;
+  border: 1px solid #2a2040;
+  background: #100d1c;
+  color: #a090be;
+  cursor: pointer;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  transition: all 0.15s;
+}
+.btn:hover { border-color: #5a4a80; color: #e0d0f0; }
+.btn.on    { border-color: var(--ac-50); color: var(--ac); background: var(--ac-12); }
+
+.arow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid #1e1830;
+  transition: all 0.12s;
+}
+.arow:hover { background: rgba(255,255,255,0.04); }
+.arow.sel   { border-left-color: var(--tc); background: var(--tc-12); }
+
+.gcard {
+  padding: 12px 14px;
+  border: 1px solid #2a2040;
+  background: #100d1c;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.gcard:hover { border-color: #4a3a68; }
+.gcard.sel   { border-color: var(--tc); background: var(--tc-10); }
